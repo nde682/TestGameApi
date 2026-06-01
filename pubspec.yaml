@@ -1,0 +1,33 @@
+name: caro_online
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Networking
+  dio: ^5.4.0           # Gọi REST API (Login, Register)
+  stomp_dart_client: ^3.0.1 # QUAN TRỌNG: Để kết nối WebSocket STOMP với Spring Boot
+
+  # State Management
+  provider: ^6.1.1      # Quản lý trạng thái (hoặc Riverpod/Bloc nếu bạn thích, nhưng Provider đủ tốt và đơn giản)
+  http: ^1.1.0
+  # Utilities
+  shared_preferences: ^2.2.2 # Lưu JWT Token
+  intl: ^0.20.2         # Format ngày tháng
+  toastification: ^3.0.3 # Hiển thị thông báo đẹp (Toast)
+  google_fonts: ^6.1.0  # Font chữ đẹp cho game
+  jwt_decoder: ^2.0.1   # Decode JWT token
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

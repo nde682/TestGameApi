@@ -1,0 +1,42 @@
+// lib/utils/reconnect_navigator.dart
+
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/game_provider.dart';
+import '../screens/game/game_screen.dart'; // Sửa đường dẫn cho đúng project của bạn
+
+/// Mixin này dành cho bất kỳ StatefulWidget nào có thể là màn hình "đang active"
+/// khi reconnect thành công trả về. Dùng chung cho ProfileScreen, LobbyScreen.
+
+mixin ReconnectNavigator<T extends StatefulWidget> on State<T> {
+  StreamSubscription? _reconnectSub;
+
+  /// Gọi trong initState() — tốt nhất trong addPostFrameCallback
+  void listenReconnect() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = Provider.of<GameProvider>(context, listen: false);
+      _reconnectSub = provider.reconnectSuccessStream.listen((room) {
+        if (!mounted) return;
+        // Navigate vào GameScreen, replace màn hình hiện tại
+        // để khi user bấm Back từ GameScreen sẽ về đây (không bị stack đè)
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const GameScreen()),
+        );
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('✅ Đã kết nối lại trận đấu!'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 2),
+          ),
+        );
+      });
+    });
+  }
+
+  /// Gọi trong dispose()
+  void cancelReconnectListener() {
+    _reconnectSub?.cancel();
+  }
+}
